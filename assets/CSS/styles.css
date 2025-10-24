@@ -1,109 +1,450 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body { 
     font-family: 'Inter', sans-serif; 
     background: #fafbfc; 
-    color: #2c3e50; 
-    font-weight: 300;
-    line-height: 1.5;
+    color: #535353; 
+    font-weight: 400;
+    line-height: 1.6;
 }
 
 .container { max-width: 1600px; margin: 0 auto; }
 
 /* HEADER */
-.header { background: #ffffff; border-bottom: 1px solid #e1e8ed; }
-.header-top { background: linear-gradient(90deg, #0e7490 0%, #22c55e 100%); height: 4px; }
-.header-content {
-    display: grid; grid-template-columns: auto 1fr auto;
-    gap: 48px; align-items: center; padding: 32px 48px;
+.header { background: #ffffff; border-bottom: 1px solid #e3e3e3; position: relative; }
+.header-top { background: linear-gradient(90deg, #5271ff 0%, #6ce5e8 100%); height: 4px; }
+
+/* Language Selector Dropdown */
+.language-selector {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
 }
-.logo-section { display: flex; align-items: center; gap: 24px; }
-.company-logo { width: 100px; height: 100px; object-fit: contain; }
-.logo-divider { width: 1px; height: 40px; background: #e1e8ed; }
-.saraf-logo { width: 90px; height: 90px; object-fit: contain; }
-.main-title { font-size: 28px; font-weight: 200; color: #1a202c; margin-bottom: 4px; }
-.subtitle { font-size: 14px; color: #718096; }
+
+.lang-dropdown-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.3rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.lang-dropdown-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.lang-dropdown-btn:active {
+    transform: translateY(0);
+}
+
+.lang-dropdown-menu {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    min-width: 180px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.lang-dropdown-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.lang-option {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    color: #333;
+    transition: all 0.2s ease;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.lang-option:last-child {
+    border-bottom: none;
+}
+
+.lang-option:hover {
+    background: linear-gradient(90deg, #f8f9ff 0%, #fff 100%);
+    padding-left: 20px;
+}
+
+.lang-option.active {
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.lang-option.active:hover {
+    background: linear-gradient(90deg, #5568d3 0%, #65408b 100%);
+}
+
+.lang-flag {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+/* Animação suave */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .language-selector {
+        top: 15px;
+        right: 15px;
+    }
+    
+    .lang-dropdown-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+    
+    .lang-dropdown-menu {
+        min-width: 160px;
+    }
+    
+    .lang-option {
+        padding: 10px 14px;
+        font-size: 0.9rem;
+    }
+}
+
+.header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 48px 24px;
+    gap: 24px;
+}
+.logo-section { 
+    display: flex; 
+    align-items: center; 
+    gap: 32px;
+    justify-content: center;
+}
+.company-logo { width: 110px; height: 110px; object-fit: contain; }
+.logo-divider { width: 2px; height: 60px; background: linear-gradient(180deg, #5271ff 0%, #6ce5e8 100%); border-radius: 2px; }
+.saraf-logo { width: 100px; height: 100px; object-fit: contain; }
+
+.title-section {
+    text-align: center;
+    margin: 8px 0;
+}
+.main-title { 
+    font-size: 38px; 
+    font-weight: 600; 
+    color: #5271ff;
+    margin-bottom: 8px; 
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(82, 113, 255, 0.15);
+}
+.subtitle { 
+    font-size: 15px; 
+    color: #999; 
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+/* INFO & TEAM SECTION */
+.info-team-section {
+    background: #fff;
+    padding: 32px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    border-bottom: 1px solid #e3e3e3;
+}
+
+/* AMBOS OS CARDS COM MESMO DESIGN */
+.info-card, .team-card-header { 
+    background: linear-gradient(135deg, #7b93ff 0%, #8eedf0 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(82, 113, 255, 0.2);
+    overflow: hidden;
+}
+
+/* Header dos cards */
+.card-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+.card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+/* Body do card de informações */
+.info-card-body {
+    padding: 20px 24px;
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px;
+}
+.info-item { 
+    font-size: 13px; 
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.info-label { 
+    font-weight: 600; 
+    color: #ffffff;
+    opacity: 0.9;
+}
+
+/* Ícones de Contato */
+.contact-icons {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    justify-content: center;
+}
+.contact-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    backdrop-filter: blur(10px);
+}
+.contact-icon:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(1.15);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Body da equipe */
+.team-body {
+    padding: 0;
+}
+.team-member {
+    display: grid; 
+    grid-template-columns: auto 1fr auto;
+    gap: 20px; 
+    align-items: center; 
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background 0.2s;
+}
+.team-member:last-child { border-bottom: none; }
+.team-member:hover { background: rgba(255, 255, 255, 0.1); }
+
+.member-avatar { 
+    width: 44px; 
+    height: 44px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    border-radius: 50%; 
+    color: #fff; 
+    font-weight: 600;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+.member-info {
+    display: flex;
+    flex-direction: column;
+}
+.member-name { 
+    font-size: 15px; 
+    font-weight: 600; 
+    color: #ffffff; 
+}
+.member-role { 
+    font-size: 12px; 
+    color: rgba(255, 255, 255, 0.8); 
+    font-weight: 300; 
+}
+.member-stats { 
+    text-align: right; 
+}
+.member-count { 
+    font-size: 20px; 
+    font-weight: 600; 
+    color: #ffffff; 
+}
+.member-rate { 
+    font-size: 12px; 
+    color: rgba(255, 255, 255, 0.9); 
+    font-weight: 500; 
+}
 
 /* LOADING */
 .loading {
     display: flex; justify-content: center; align-items: center;
-    height: 200px; color: #718096; font-size: 14px;
+    height: 150px; color: rgba(255, 255, 255, 0.8); font-size: 14px;
 }
 .loading::before {
     content: ''; width: 20px; height: 20px;
-    border: 2px solid #e1e8ed; border-top: 2px solid #0e7490;
+    border: 2px solid rgba(255, 255, 255, 0.3); 
+    border-top: 2px solid #fff;
     border-radius: 50%; animation: spin 1s linear infinite;
     margin-right: 10px;
 }
 @keyframes spin { 0%{transform:rotate(0)} 100%{transform:rotate(360deg)} }
 
 /* STATS */
-.stats-overview { background: #fff; border-bottom: 1px solid #e1e8ed; padding: 24px 48px; }
+.stats-overview { background: #fff; border-bottom: 1px solid #e3e3e3; padding: 24px 48px; }
 .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); }
 .stat-item { text-align: center; padding: 20px 0; position: relative; transition: background 0.2s; }
-.stat-item:hover { background: #f7fafc; }
+.stat-item:hover { background: #f9f9f9; }
 .stat-item:not(:last-child)::after {
-    content: ''; position: absolute; right: 0; top: 20%; height: 60%; width: 1px; background: #e1e8ed;
+    content: ''; position: absolute; right: 0; top: 20%; height: 60%; width: 1px; background: #e3e3e3;
 }
-.stat-number { font-size: 36px; font-weight: 200; margin-bottom: 6px; transition: all 0.3s ease; }
-.stat-item:hover .stat-number { color: #0e7490; transform: scale(1.05); }
-.stat-label { font-size: 12px; color: #718096; text-transform: uppercase; }
-.stat-progress { width: 60px; height: 2px; background: #e1e8ed; margin: 12px auto 0; overflow: hidden; }
-.stat-progress-fill { height: 100%; background: linear-gradient(90deg, #0e7490, #22c55e); transition: width 2s ease; }
+.stat-number { font-size: 36px; font-weight: 400; margin-bottom: 6px; transition: all 0.3s ease; color: #535353; }
+.stat-item:hover .stat-number { color: #5271ff; transform: scale(1.05); }
+.stat-label { font-size: 12px; color: #999; text-transform: uppercase; font-weight: 500; letter-spacing: 0.5px; }
+.stat-progress { width: 60px; height: 3px; background: #e3e3e3; margin: 12px auto 0; overflow: hidden; border-radius: 3px; }
+.stat-progress-fill { height: 100%; background: linear-gradient(90deg, #5271ff, #6ce5e8); transition: width 2s ease; }
 
 /* CONTENT */
 .main-content { background: #fff; padding: 48px; }
 .content-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 48px; margin-bottom: 48px; }
 
 /* CARDS */
-.chart-section, .team-card, .calendar-container {
-    background: #fff; border: 1px solid #e1e8ed; border-radius: 6px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+.chart-section, .calendar-container {
+    background: #fff; border: 1px solid #e3e3e3; border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
-.chart-header, .team-header, .calendar-header {
-    padding: 24px 28px; border-bottom: 1px solid #e1e8ed; background: #fafbfc;
+.chart-header, .calendar-header {
+    padding: 24px 28px; border-bottom: 1px solid #e3e3e3; background: #fafbfc;
 }
-.chart-title, .team-title, .calendar-title { font-size: 16px; font-weight: 400; }
+.chart-title, .calendar-title { 
+    font-size: 16px; 
+    font-weight: 500; 
+    color: #535353; 
+}
+.chart-subtitle, .calendar-month { 
+    font-size: 13px; 
+    color: #999; 
+    margin-top: 4px; 
+    font-weight: 300; 
+}
 .chart-body { padding: 32px 28px; height: 400px; }
 
-/* TEAM */
-.team-section { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-.team-member {
-    display: grid; grid-template-columns: auto 1fr auto;
-    gap: 20px; align-items: center; padding: 24px 28px;
-    border-bottom: 1px solid #f7fafc; transition: background 0.2s;
-}
-.team-member:hover { background: #fafbfc; }
-.member-avatar { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #fff; }
-.member-avatar.oscar { background: #22c55e; }
-.member-avatar.jessica { background: #0e7490; }
-.member-name { font-size: 15px; font-weight: 400; }
-.member-role { font-size: 12px; color: #718096; }
-
 /* CALENDAR */
-.calendar-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 1px; background: #e1e8ed; }
-.calendar-day { background: #fff; padding: 12px 0; text-align: center; }
-.calendar-day.today {
-    background: #22c55e; color: #fff; border-radius: 50%; width: 36px; height: 36px; margin: auto;
-    display: flex; align-items: center; justify-content: center;
+.calendar-body { padding: 20px; }
+.calendar-grid { 
+    display: grid; 
+    grid-template-columns: repeat(7, 1fr); 
+    gap: 8px;
 }
-.calendar-day.work-day { background: #0e7490; color: #fff; }
+.calendar-day { 
+    background: #fff; 
+    padding: 12px; 
+    text-align: center; 
+    font-size: 13px;
+    color: #535353;
+    border-radius: 6px;
+    font-weight: 400;
+    transition: all 0.2s ease;
+}
+.calendar-day.header { 
+    background: transparent; 
+    color: #5271ff; 
+    font-weight: 600; 
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.calendar-day.today {
+    background: #6ce5e8; 
+    color: #fff; 
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(108, 229, 232, 0.4);
+    transform: scale(1.05);
+}
+.calendar-day.weekend { 
+    background: #f9f9f9; 
+    color: #bbb; 
+}
+.calendar-day:not(.header):not(.today):not(.weekend):hover {
+    background: #f5f5f5;
+    cursor: pointer;
+}
 
 /* FOOTER */
-.footer { background: #fafbfc; border-top: 1px solid #e1e8ed; padding: 24px 48px; text-align: center; }
-.footer-text { font-size: 12px; color: #718096; }
+.footer { background: #fafbfc; border-top: 1px solid #e3e3e3; padding: 24px 48px; text-align: center; }
+.footer-text { font-size: 12px; color: #999; font-weight: 300; }
 
 /* RESPONSIVE */
 @media(max-width: 1200px){
-    .header-content{grid-template-columns:1fr;text-align:center}
+    .header-content{
+        padding: 24px;
+    }
+    .language-selector {
+        right: 24px;
+    }
+    .info-team-section {
+        grid-template-columns: 1fr;
+        padding: 24px;
+    }
     .content-grid{grid-template-columns:1fr}
-    .team-section{grid-template-columns:1fr}
 }
 @media(max-width:768px){
     .main-content,.header-content,.stats-overview{padding:24px}
+    .language-selector {
+        position: static;
+        justify-content: center;
+        margin-bottom: 16px;
+    }
+    .info-team-section{
+        grid-template-columns: 1fr;
+        padding: 16px;
+        gap: 20px;
+    }
     .stats-grid{grid-template-columns:1fr}
     .stat-item::after{display:none}
-    .main-title{font-size:24px}
+    .main-title{font-size:28px; letter-spacing: 1px;}
+    .logo-section{gap: 20px;}
+    .company-logo{width: 80px; height: 80px;}
+    .saraf-logo{width: 75px; height: 75px;}
+    .contact-icons{justify-content:center}
 }

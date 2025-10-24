@@ -10,7 +10,9 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-        }
+        }git remote add origin https://github.com/suzannesilva017/CURVA S DASHBOARD.git
+git branch -M main
+git push -u origin main
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;

@@ -9,6 +9,9 @@
     <!-- Chart.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
     
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <!-- CSS -->
     <link rel="stylesheet" href="assets/css/styles.css">
 </head>
@@ -17,6 +20,28 @@
         <!-- HEADER -->
         <header class="header">
             <div class="header-top"></div>
+            
+            <!-- Language Selector com Dropdown -->
+            <div class="language-selector">
+                <button class="lang-dropdown-btn" id="langDropdownBtn">
+                    <i class="fa-solid fa-language"></i>
+                </button>
+                <div class="lang-dropdown-menu" id="langDropdown">
+                    <button class="lang-option" data-lang="pt">
+                        <span class="lang-flag">🇧🇷</span>
+                        <span>Português</span>
+                    </button>
+                    <button class="lang-option" data-lang="en">
+                        <span class="lang-flag">🇺🇸</span>
+                        <span>English</span>
+                    </button>
+                    <button class="lang-option" data-lang="es">
+                        <span class="lang-flag">🇪🇸</span>
+                        <span>Español</span>
+                    </button>
+                </div>
+            </div>
+            
             <div class="header-content">
                 <div class="logo-section">
                     <img src="https://i.postimg.cc/sx49w2S2/LOGO.png" alt="LD Logo" class="company-logo">
@@ -25,43 +50,80 @@
                 </div>
                 <div class="title-section">
                     <h1 class="main-title">LD CELULOSE</h1>
-                    <p class="subtitle">Levantamento Físico de Ativos Imobilizados</p>
-                </div>
-                <div class="info-section">
-                    <div><span class="info-label">Responsável:</span> Suzanne Silva</div>
-                    <div><span class="info-label">Atualizado:</span> <span id="lastUpdate">Carregando...</span></div>
-                    <div><span class="info-label">Status:</span> Em Andamento</div>
+                    <p class="subtitle" data-translate="subtitle">Levantamento Físico de Ativos Imobilizados</p>
                 </div>
             </div>
         </header>
+
+        <!-- INFO SECTION & TEAM -->
+        <section class="info-team-section">
+            <!-- CARD DE INFORMAÇÕES -->
+            <div class="info-card">
+                <div class="card-header">
+                    <div class="card-title" data-translate="infoTitle">Informações e Contato</div>
+                </div>
+                <div class="info-card-body">
+                    <div class="info-item">
+                        <span class="info-label" data-translate="responsible">Responsável:</span> Suzanne Silva
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label" data-translate="updated">Atualizado:</span> <span id="lastUpdate">Carregando...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label" data-translate="status">Status:</span> <span data-translate="statusInProgress">Em Andamento</span>
+                    </div>
+                    <div class="contact-icons">
+                        <a href="https://wa.me/5511914718716" target="_blank" class="contact-icon whatsapp" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="mailto:suzanne.santos@saraf.com.br" class="contact-icon email" title="E-mail">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="tel:+5511914718716" class="contact-icon phone" title="Telefone">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD DA EQUIPE -->
+            <div class="team-card-header">
+                <div class="card-header">
+                    <div class="card-title" data-translate="teamTitle">Equipe Técnica</div>
+                </div>
+                <div class="team-body" id="teamMembers">
+                    <div class="loading" data-translate="loadingTeam">Carregando equipe...</div>
+                </div>
+            </div>
+        </section>
 
         <!-- STATS OVERVIEW -->
         <section class="stats-overview">
             <div class="stats-grid">
                 <div class="stat-item">
                     <div class="stat-number" id="totalAtivos">-</div>
-                    <div class="stat-label">Total de Ativos</div>
+                    <div class="stat-label" data-translate="totalAssets">Total de Ativos</div>
                     <div class="stat-progress">
                         <div class="stat-progress-fill" style="width: 100%;"></div>
                     </div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-number" id="coletados">-</div>
-                    <div class="stat-label">Coletados</div>
+                    <div class="stat-label" data-translate="collected">Coletados</div>
                     <div class="stat-progress">
                         <div class="stat-progress-fill" id="coletadosProgress"></div>
                     </div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-number" id="pendentes">-</div>
-                    <div class="stat-label">Pendentes</div>
+                    <div class="stat-label" data-translate="pending">Pendentes</div>
                     <div class="stat-progress">
                         <div class="stat-progress-fill" id="pendentesProgress"></div>
                     </div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-number" id="progresso">-</div>
-                    <div class="stat-label">Progresso</div>
+                    <div class="stat-label" data-translate="progress">Progresso</div>
                     <div class="stat-progress">
                         <div class="stat-progress-fill" id="progressoProgress"></div>
                     </div>
@@ -75,40 +137,18 @@
             <div class="content-grid">
                 <div class="chart-section">
                     <div class="chart-header">
-                        <div class="chart-title">Evolução do Levantamento</div>
-                        <div class="chart-subtitle">Progresso acumulado por técnico - Agosto 2025</div>
+                        <div class="chart-title" data-translate="chartTitle">Evolução do Levantamento</div>
+                        <div class="chart-subtitle" data-translate="chartSubtitle">Progresso acumulado por técnico - Agosto 2025</div>
                     </div>
                     <div class="chart-body">
                         <canvas id="lineChart"></canvas>
                     </div>
                 </div>
                 
-                <div class="chart-section">
-                    <div class="chart-header">
-                        <div class="chart-title">Performance Individual</div>
-                        <div class="chart-subtitle">Total coletado vs meta</div>
-                    </div>
-                    <div class="chart-body">
-                        <canvas id="barChart"></canvas>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TEAM & CALENDAR -->
-            <div class="team-section">
-                <div class="team-card">
-                    <div class="team-header">
-                        <div class="team-title">Equipe Técnica</div>
-                    </div>
-                    <div class="team-body" id="teamMembers">
-                        <div class="loading">Carregando equipe...</div>
-                    </div>
-                </div>
-                
                 <div class="calendar-container">
                     <div class="calendar-header">
-                        <div class="calendar-title">Cronograma de Trabalho</div>
-                        <div class="calendar-month">Agosto 2025</div>
+                        <div class="calendar-title" data-translate="calendarTitle">Cronograma de Trabalho</div>
+                        <div class="calendar-month" data-translate="calendarMonth">Agosto 2025</div>
                     </div>
                     <div class="calendar-body">
                         <div class="calendar-grid" id="calendarGrid"></div>
@@ -119,11 +159,12 @@
 
         <!-- FOOTER -->
         <footer class="footer">
-            <div class="footer-text">© 2025 SARAF Solutions - Gestão Inteligente de Ativos Empresariais</div>
+            <div class="footer-text" data-translate="footer">© 2025 SARAF Solutions - Gestão Inteligente de Ativos Empresariais</div>
         </footer>
     </div>
 
     <!-- JavaScript -->
+    <script src="assets/js/translations.js"></script>
     <script src="assets/js/config.js"></script>
     <script src="assets/js/main.js"></script>
 </body>

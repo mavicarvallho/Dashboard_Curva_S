@@ -17,15 +17,15 @@ const DASHBOARD_CONFIG = {
             nome: 'Oscar', 
             cargo: 'Técnico Patrimonial', 
             avatar: 'OS', 
-            cor: '#22c55e',
-            classe: 'oscar' // CORRIGIDO: Adicionado classe CSS
+            cor: '#6ce5e8',
+            classe: 'oscar'
         },
         JESSICA: { 
             nome: 'Jéssica', 
             cargo: 'Técnica Patrimonial', 
             avatar: 'JS', 
-            cor: '#0e7490',
-            classe: 'jessica' // CORRIGIDO: Adicionado classe CSS
+            cor: '#5271ff',
+            classe: 'jessica'
         }
     },
     
@@ -50,24 +50,23 @@ const DASHBOARD_CONFIG = {
     // Configuração do calendário
     CALENDARIO: { 
         ano: 2025, 
-        mes: 7, // CORRIGIDO: Janeiro = 0, Agosto = 7 (não 8)
+        mes: 7, // Janeiro = 0, Agosto = 7
         nomeMes: 'Agosto 2025',
-        diaAtual: 25 // ADICIONADO: Dia atual para marcar no calendário
+        diaAtual: 25
     },
     
     // Paleta de cores
     CORES: { 
-        primaria: '#0e7490', 
-        secundaria: '#22c55e', 
-        erro: '#e53e3e', 
-        neutro: '#718096', 
-        fundo: '#fafbfc' 
+        primaria: '#5271ff', 
+        secundaria: '#6ce5e8', 
+        neutro: '#e3e3e3', 
+        texto: '#535353',
+        meta: '#ff9f43' 
     }
 };
 
 /**
  * Retorna a URL do CSV exportado da planilha Google Sheets
- * CORRIGIDO: Adicionado gid=0 para garantir a primeira aba
  * @returns {string} URL do CSV
  */
 function getSheetCSVUrl() {
@@ -82,15 +81,14 @@ function getSheetCSVUrl() {
 function normalizeString(str) {
     if (!str) return '';
     return str
-        .normalize('NFD')                // Separa letras e acentos
-        .replace(/[\u0300-\u036f]/g, '') // Remove os acentos
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
         .toUpperCase()
-        .trim();                         // ADICIONADO: Remove espaços extras
+        .trim();
 }
 
 /**
- * Busca configuração de um técnico pelo nome (aceita acentos e minúsculas)
- * MELHORADO: Agora retorna null se não encontrar e loga o problema
+ * Busca configuração de um técnico pelo nome
  * @param {string} nome - Nome do técnico
  * @returns {object|null} Configuração do técnico ou null
  */
@@ -115,18 +113,15 @@ function getTecnicoConfig(nome) {
 
 /**
  * Valida se todas as configurações necessárias estão presentes
- * MELHORADO: Validações mais completas e mensagens mais claras
  * @returns {boolean} True se válido, False caso contrário
  */
 function validarConfig() {
     const erros = [];
     
-    // Valida SHEET_ID
     if (!DASHBOARD_CONFIG.SHEET_ID || DASHBOARD_CONFIG.SHEET_ID.trim() === '') {
         erros.push('ID da planilha não configurado');
     }
     
-    // Valida EMPRESA
     if (!DASHBOARD_CONFIG.EMPRESA) {
         erros.push('Configurações da empresa ausentes');
     } else {
@@ -138,11 +133,9 @@ function validarConfig() {
         }
     }
     
-    // Valida TECNICOS
     if (!DASHBOARD_CONFIG.TECNICOS || Object.keys(DASHBOARD_CONFIG.TECNICOS).length === 0) {
         erros.push('Nenhum técnico configurado');
     } else {
-        // Valida cada técnico
         for (const key in DASHBOARD_CONFIG.TECNICOS) {
             const tecnico = DASHBOARD_CONFIG.TECNICOS[key];
             if (!tecnico.nome) erros.push(`Técnico ${key}: nome não configurado`);
@@ -152,7 +145,6 @@ function validarConfig() {
         }
     }
     
-    // Valida METAS
     if (!DASHBOARD_CONFIG.METAS) {
         erros.push('Metas não configuradas');
     } else {
@@ -161,7 +153,6 @@ function validarConfig() {
         }
     }
     
-    // Valida CALENDARIO
     if (!DASHBOARD_CONFIG.CALENDARIO) {
         erros.push('Calendário não configurado');
     } else {
@@ -170,7 +161,6 @@ function validarConfig() {
         }
     }
     
-    // Exibe resultados
     if (erros.length > 0) {
         console.error('❌ Erros na configuração:', erros);
         return false;
@@ -182,7 +172,6 @@ function validarConfig() {
 
 /**
  * Formata uma data no formato DD/MM/YYYY
- * ADICIONADO: Função utilitária para formatação
  * @param {Date} data - Data a ser formatada
  * @returns {string} Data formatada
  */
@@ -198,7 +187,6 @@ function formatarData(data) {
 
 /**
  * Calcula a porcentagem com uma casa decimal
- * ADICIONADO: Função utilitária para cálculos
  * @param {number} valor - Valor parcial
  * @param {number} total - Valor total
  * @returns {string} Porcentagem formatada
@@ -211,7 +199,6 @@ function calcularPorcentagem(valor, total) {
 
 /**
  * Retorna informações sobre o status de carregamento da configuração
- * ADICIONADO: Útil para debug
  * @returns {object} Status da configuração
  */
 function getConfigStatus() {
@@ -232,7 +219,7 @@ window.validarConfig = validarConfig;
 window.formatarData = formatarData;
 window.calcularPorcentagem = calcularPorcentagem;
 window.normalizeString = normalizeString;
-window.getConfigStatus = getConfigStatus; // ADICIONADO
+window.getConfigStatus = getConfigStatus;
 
 // Log de carregamento
 console.log('📋 Configurações carregadas:', DASHBOARD_CONFIG.EMPRESA.nome);
